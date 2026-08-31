@@ -1,0 +1,206 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Carta Para Você 💌</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffd6e7, #fff0f5);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .titulo {
+            color: #9c315d;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        /* Área da carta */
+        .carta-container {
+            width: 350px;
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Carta fechada */
+        .carta {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+
+        /* Parte de trás da carta */
+        .corpo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #e889aa;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* Aba que fecha a carta */
+        .aba {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 125px solid #d96b91;
+            top: 0;
+            left: 0;
+            transform-origin: top;
+            transition: transform 1s ease;
+            z-index: 3;
+        }
+
+        /* Papel da mensagem */
+        .mensagem {
+            position: absolute;
+            width: 310px;
+            min-height: 210px;
+            background: white;
+            left: 20px;
+            top: 20px;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            z-index: 2;
+
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease 0.5s;
+
+            color: #444;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .mensagem h2 {
+            text-align: center;
+            color: #c94f7c;
+            margin-bottom: 15px;
+        }
+
+        /* Quando a carta estiver aberta */
+        .carta-container.aberta .aba {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .carta-container.aberta .mensagem {
+            opacity: 1;
+            transform: translateY(-30px);
+        }
+
+        .instrucao {
+            margin-top: 30px;
+            color: #9c315d;
+            font-size: 14px;
+        }
+
+        /* Responsivo para celular */
+        @media (max-width: 450px) {
+            .carta-container {
+                width: 300px;
+                height: 215px;
+            }
+
+            .aba {
+                border-left-width: 150px;
+                border-right-width: 150px;
+                border-top-width: 108px;
+            }
+
+            .mensagem {
+                width: 265px;
+                left: 17px;
+                top: 17px;
+                min-height: 180px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="titulo">
+            💌 Você recebeu uma carta!
+        </div>
+
+        <div class="carta-container" id="carta">
+
+            <div class="carta">
+
+                <!-- Corpo da carta -->
+                <div class="corpo"></div>
+
+                <!-- Mensagem -->
+                <div class="mensagem">
+                    <h2>Para você chata  </h2>
+
+                    <p>
+                        Oi cabese
+                    </p>
+
+                    <p>
+                        So queria te falar por meio dessa carta que nesses poucos dias que falei com você eu aprendi a confiar e vi que ainda existem pessoas tão belas como você, tanto em atitude como em personalidade, na verdade em tudo KAKLALALAL
+                        so quero te agradecer que msm sem vc perceber vc tbm me ajudou muito obrigado por tudo ate agora 
+                    </p>
+
+                    <p>
+                        MUITO OBRIGADO PIR TUDOOOO
+                    </p>
+
+                </div>
+
+                <!-- Aba da carta -->
+                <div class="aba"></div>
+
+            </div>
+
+        </div>
+
+        <div class="instrucao">
+            Toque na carta para abrir 💕
+        </div>
+
+    </div>
+
+    <script>
+        const carta = document.getElementById("carta");
+
+        carta.addEventListener("click", () => {
+            carta.classList.toggle("aberta");
+        });
+    </script>
+
+</body>
+</html>
+
